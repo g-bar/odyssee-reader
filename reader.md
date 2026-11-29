@@ -43,6 +43,6 @@ Python's `http.server` does not, so seeking fails there).
 It is live at https://g-bar.github.io/odyssee-reader/, served from this repo's
 `main` branch. Besides the site, git tracks only the docs (`odysee.md`, this file) and
 `review/`. Everything else in this folder (source text, build scripts,
-IPA/English data, timing, the study PDFs) is gitignored, it stays on disk to
+IPA/English data, timing) is gitignored, it stays on disk to
 rebuild the site but is never committed. GitHub Pages republishes within a
 minute or two of a push.

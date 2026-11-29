@@ -1,12 +1,11 @@
 # Odyssee DE / IPA / EN
 
-Homer's Odyssey in Steinmann's German hexameter translation, every verse with an IPA transcription and an English translation. The outputs are the phone reader (`index.html`, synced to the audiobook, see `reader.md`) and the study PDF `Odyssee_DE_IPA_EN.pdf`. This file holds the conventions, the tools and the review state. Run every command from this folder.
+Homer's Odyssey in Steinmann's German hexameter translation, every verse with an IPA transcription and an English translation. The output is the phone reader (`index.html`, synced to the audiobook, see `reader.md`). This file holds the conventions, the tools and the review state. Run every command from this folder.
 
 ## State (November 2026)
 
 - **IPA:** all 24 books reviewed line by line in November 2026, with a cross-book consistency pass on top. The target is how a trained voice actor reads the verse aloud in educated Standard German. The data is consistent across books; keep it that way (see Tools).
 - **English:** reviewed for books 7, 8 and 10-24 (September-October 2026). Books 1-6 and 9 have never had their English reviewed.
-- **PDF:** `Odyssee_DE_IPA_EN.pdf` was last built on 2026-10-25, before the November IPA pass; rebuild it with `python3 build.py`.
 
 ### To do
 
@@ -16,13 +15,11 @@ Homer's Odyssey in Steinmann's German hexameter translation, every verse with an
    - When Duden allows two stress patterns, the current rule picks the first syllable. For un- adjectives (unsäglich, untadlig, untrüglich, unversehrt, unermesslich), hierher(kommen), gleichwohl and vollauf, a trained speaker, and often the meter, stresses the second syllable instead. Adopting this means scanning each occurrence (roughly 50-100 verses) and choosing by the meter.
    - Vocalized r after short vowels (vɔɐ̯t for Wort), common in modern trained speech, was considered and not adopted: r after a short vowel stays ʁ unless this is reopened.
 
-Rebuild the PDF once these are done.
-
 ## Files
 
 - `books.json`: the 24 books, each `{"n", "title", "sub", "lines"}`, made from `Homer_Odyssee.txt` by `extract.py`. The German is `lines[n-1]` with `*` removed. Correct; never edited or regenerated.
 - `data/bNN_a.py`, `bNN_b.py`, …: `PART = [(verse_no, "ipa", "english"), ...]`, about 100 verses per file, numbered from 1 per book and consecutive across files. The only IPA/English source. No brackets in the data: the builds add them.
-- `build_web.py`: writes the reader (`index.html`, `odyssee_data.js`). `build.py`: writes `odyssee.html` and the PDF with headless Chrome.
+- `build_web.py`: writes the reader (`index.html`, `odyssee_data.js`).
 - `sync/`: audiobook audio and per-verse timing for the reader (see `reader.md`).
 - `review/`: review tooling (see Tools) and `review/notes.md`, the per-book findings of the November 2026 pass.
 - Git tracks the deployed site plus this file, `reader.md` and `review/` (see `.gitignore`); the data, sources and build scripts stay on disk only. The repo is public.
@@ -32,9 +29,9 @@ Rebuild the PDF once these are done.
 1. Edit the IPA or English of the verse in `data/bNN_*.py` (or use `set_ipa`, see Tools).
 2. `python3 review/validate.py NN` must print only the accepted flags listed under Phrase bars and Tools.
 3. For an IPA change to a recurring word or name, run `python3 review/variants.py` and make every book agree.
-4. `python3 build_web.py`, then commit and push `index.html` and `odyssee_data.js` (see `reader.md`). Rebuild the PDF with `python3 build.py` when needed.
+4. `python3 build_web.py`, then commit and push `index.html` and `odyssee_data.js` (see `reader.md`).
 
-Ground rules: never edit `books.json` or `extract.py`. Every German word appears once in the IPA, in order, as spelled. No em dashes anywhere, in English lines or notes. Do not install anything; python3, pypdf and Google Chrome are there.
+Ground rules: never edit `books.json` or `extract.py`. Every German word appears once in the IPA, in order, as spelled. No em dashes anywhere, in English lines or notes. Do not install anything; python3 is all the tools need.
 
 ## Reviewing at scale
 
