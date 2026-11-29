@@ -7,9 +7,16 @@ Homer's Odyssey in Steinmann's German hexameter translation, every verse with an
 - **IPA:** all 24 books reviewed line by line in November 2026, with a cross-book consistency pass on top. The target is how a trained voice actor reads the verse aloud in educated Standard German. The data is consistent across books; keep it that way (see Tools).
 - **English:** reviewed for books 7, 8 and 10-24 (September-October 2026). Books 1-6 and 9 have never had their English reviewed.
 - **PDF:** `Odyssee_DE_IPA_EN.pdf` was last built on 2026-10-25, before the November IPA pass; rebuild it with `python3 build.py`.
-- **Open questions** (not decided, not applied):
-  - When Duden allows two stress patterns, the current rule picks the first syllable. For un- adjectives (unsäglich, untadlig, untrüglich, unversehrt, unermesslich), hierher(kommen), gleichwohl and vollauf, a trained speaker, and often the meter, stresses the second syllable instead. Changing this means checking the meter of each occurrence.
-  - Vocalized r after short vowels (vɔɐ̯t for Wort), common in modern trained speech, was considered and not adopted: r after a short vowel stays ʁ.
+
+### To do
+
+1. **English review of books 1-6 and 9** (3,612 verses), line by line against the English conventions below, one reviewer per book (see Reviewing at scale; `review/BRIEF.md` needs its goal and checklist switched to English). Expect the defects found in the other books' drafts: added or dropped content, lines not aligned with their verse, recurring phrases in a synonym ("sparkling-eyed", "salt flood"), quotation marks that do not follow » « and › ‹.
+2. **Recurring English phrases across all 24 books.** Books 7, 8 and 10-24 were reviewed one book at a time; nobody has checked that the phrases in the Recurring phrases list are worded identically in every book. Do this after item 1, with a script in the spirit of `review/variants.py`: for each trigger in the German (gefiederte Worte, Salzflut, der göttliche Dulder, funkeläugig, …), list the English of every verse that contains it and fix the outliers.
+3. **Decide the open IPA questions** (not applied yet):
+   - When Duden allows two stress patterns, the current rule picks the first syllable. For un- adjectives (unsäglich, untadlig, untrüglich, unversehrt, unermesslich), hierher(kommen), gleichwohl and vollauf, a trained speaker, and often the meter, stresses the second syllable instead. Adopting this means scanning each occurrence (roughly 50-100 verses) and choosing by the meter.
+   - Vocalized r after short vowels (vɔɐ̯t for Wort), common in modern trained speech, was considered and not adopted: r after a short vowel stays ʁ unless this is reopened.
+
+Rebuild the PDF once these are done.
 
 ## Files
 
@@ -89,7 +96,7 @@ Classify every occurrence in context; there is no shortcut. The plain article is
 - Use ˌ for the second stem of a compound or separable verb: ˈhaɪ̯mˌfaːɐ̯t, ˈfɛstˌmaːl, ˈlaɪ̯pˌʁɔk, ˈʁuːmˌfɔlən, ˈmaːsˌloːs, ˈt͡saːlˌʁaɪ̯ç, ˈʔanˌʃlaːk. No ˌ on suffixes (-heit, -keit, -schaft, -tum, -lich, -bar, -sam, -haft, -lei, -wärts, -seits, -falls, -mal, -halb, -weise: ˈɡɔthaɪ̯t, ˈʔaxtbaːʁə, ˈʃtanthaftəm) or on adverbs in -hin/-her (ˈvaɪ̯thɪn, ˈdɔʁtheːɐ̯). un- + simple stem has no ˌ (ˈʔʊnhaɪ̯l, ˈʔʊntaːdlɪç); un- + prefixed stem has it (ˈʔʊnʔɛɐ̯ˌmɛslɪç, ˈʔʊnbəˌkant, ˈʔʊnɡəˌʁɛçtə).
 - Separable verbs stress the particle: ˈʔʊmˌp͡flyːkt, ˈt͡suːˌzɛːət, ˈt͡suːˌtʁuːk, ˈt͡suːɡəˌʃpɔnən, ˈheːɐ̯ɡəˌʁɪçtət. Inseparable verbs stress the stem: ʔʊmˈʃliːst, ʔʊmˈʁandət, ʔyːbɐˈtʁɛfn̩, ʔyːbɐˈhoːlən, dʊʁçˈkveːʁən.
 - Words stressed on a later syllable (Duden): neːbm̩ʔaɪ̯ˈnandɐ, ʔʊntɐʔaɪ̯ˈnandɐ, dʊʁçʔaɪ̯ˈnandɐ, deːɐ̯ˈɡlaɪ̯çn̩, ʔalsˈbalt, ʔalsˈdan, ʔɪmɐˈfɔʁt, t͡saɪ̯tˈleːbm̩s, zoˈɡaːɐ̯, zoˈdan, zoˈmɪt, fiˈlaɪ̯çt, fiːlˈmeːɐ̯, laɪ̯pˈhaftɪç, ʔʊntɐˈveːks, fɛʁnˈʔap, vaɪ̯tˈʔap, zaɪ̯tˈʔap, vaɪ̯tˈheːɐ̯, hɪntɐˈheːɐ̯, dʁaʊ̯fˈhɪn, dʁaʊ̯fˈloːs, ʔɪnsɡəˈzamt, ʔaləˈzamt, ʔalˈtaːɐ̯ (Altar), maʁˈkiːʁʊŋ, ʔyːbɐˈleːɡŋ̍ (the adjective), ʔyːbɐˈʔal, ʔyːbɐˈdiːs, ʔʊnʔaʊ̯sˈlœʃlɪç, vaːɐ̯ˈhaftɪç, nuːnˈmeːɐ̯, naːxˈdeːm, deːɐ̯ˈvaɪ̯l, ʔalˈdeːm, ʔapˈhandn̩, ʔalˈmɛːlɪç, baɪ̯ˈzaɪ̯tə, ʔɪmɐˈt͡suː, fɔʁtˈʔan, mɪtˈzamt, ʔʊmˈheːɐ̯, ʔɛmˈpoːɐ̯, ʔɛntˈlaŋ, ʔɪnˈmɪtn̩, ʔɪnˈdɛs, hɛɐ̯ˈbaɪ̯, foːɐ̯ˈbaɪ̯, foːɐ̯ˈhandn̩, foˈʁan, foˈʁaʊ̯s, foˈʁyːbɐ.
-- Where Duden allows both, use first-syllable stress (but see Open questions): ˈʔʊnʃtɛʁplɪç, ˈʔʊnʔɛntlɪç, ˈʔʊnmøːklɪç, ˈʔʊnzɛːklɪç, ˈvaɪ̯tʔaʊ̯s, ˈʔyːbɐʔaʊ̯s, ˈɡlaɪ̯çˌvoːl, ˈhiːɐ̯heːɐ̯, ˈdɔʁthɪn, ˈdɔʁtheːɐ̯, ˈfoːɐ̯heːɐ̯, ˈfoːɐ̯deːm, ˈdɛsveːɡŋ̍.
+- Where Duden allows both, use first-syllable stress (but see To do, item 3): ˈʔʊnʃtɛʁplɪç, ˈʔʊnʔɛntlɪç, ˈʔʊnmøːklɪç, ˈʔʊnzɛːklɪç, ˈvaɪ̯tʔaʊ̯s, ˈʔyːbɐʔaʊ̯s, ˈɡlaɪ̯çˌvoːl, ˈhiːɐ̯heːɐ̯, ˈdɔʁthɪn, ˈdɔʁtheːɐ̯, ˈfoːɐ̯heːɐ̯, ˈfoːɐ̯deːm, ˈdɛsveːɡŋ̍.
 
 ### Unstressed endings
 

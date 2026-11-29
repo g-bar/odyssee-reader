@@ -1,6 +1,6 @@
 # November 2026 IPA review: per-book findings
 
-Record of what each book's reviewer changed in the full IPA pass (counts are approximate, from the reviewers' reports), plus the coordinator's cross-book notes. The decisions that came out of these notes are now in `odysee.md`; items marked "Harmonize" or "Check" were all resolved by `review/harmonize.py` or by hand. Proposals still open are listed under State in `odysee.md`.
+Record of what each book's reviewer changed in the full IPA pass (counts are approximate, from the reviewers' reports), plus the coordinator's cross-book notes. The decisions that came out of these notes are now in `odysee.md`; items marked "Harmonize" or "Check" were all resolved by `review/harmonize.py` or by hand. Proposals still open are listed under To do in `odysee.md`.
 
 ## Book 1 (~363/444 changed)
 - ~330 der/die/den/dem; ~150 weak forms; ~45 caesura bars; ~25 segments; ~15 -enden; ~15 lexical stress; names Aithiopen ʔaɪ̯tiˈʔoːpm̩, Thoosa toˈʔoːza, Peisenor, Neion ˈnaɪ̯ɔn, Mermeros ˈmɛʁmeʁɔs, Temesa teˈmeːza.
